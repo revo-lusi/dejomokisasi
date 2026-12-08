@@ -6,7 +6,7 @@ import KamusJomokView from "../views/KamusJomokView.vue";
 import AlternatifView from "../views/AlternatifView.vue";
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: "/dejomokisasi/", component: HomeView },
     { path: "/dejomokisasi/tentang", component: AboutView },
