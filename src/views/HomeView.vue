@@ -10,28 +10,28 @@ const features = ref([
     title: "Tentang Gerakan",
     description:
       "Pahami latar belakang siklus generasi dan sub-agenda #dejomokisasi dari grup IPNEB.",
-    route: "/dejomokisasi/tentang",
+    route: "/tentang",
     buttonText: "Baca Selengkapnya",
   },
   {
     title: "Sejarah Penyebaran",
     description:
       "Telusuri asal-usul tren dari Reddit luar negeri hingga evolusi 10 era di Indonesia.",
-    route: "/dejomokisasi/sejarah",
+    route: "/sejarah",
     buttonText: "Lihat Linimasa",
   },
   {
     title: "Kamus Jomok",
     description:
       "Kenali tokoh-tokoh meme yang sering muncul beserta alasan mengapa kontennya menyimpang.",
-    route: "/dejomokisasi/kamusjomok",
+    route: "/kamusjomok",
     buttonText: "Buka Kamus",
   },
   {
     title: "Konten Alternatif",
     description:
       "Temukan stiker dan meme penetral absurd yang aman dibagikan tanpa unsur jomok.",
-    route: "/dejomokisasi/alternatif",
+    route: "/alternatif",
     buttonText: "Cari Alternatif",
   },
 ]);
@@ -79,7 +79,7 @@ const features = ref([
         </a>
 
         <RouterLink
-          to="/dejomokisasi/tentang"
+          to="/tentang"
           class="w-full sm:w-auto px-6 py-3 bg-white hover:bg-gray-100 text-gray-900 border border-gray-300 text-sm font-semibold rounded-md transition-colors"
         >
           Pelajari Latar Belakang

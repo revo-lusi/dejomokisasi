@@ -3,11 +3,11 @@ import { ref } from "vue";
 
 const sidebarOpen = ref(false);
 const links = [
-  { label: "Utama", href: "/dejomokisasi/" },
-  { label: "Tentang", href: "/dejomokisasi/tentang" },
-  { label: "Sejarah", href: "/dejomokisasi/sejarah" },
-  { label: "Kamus Jomok", href: "/dejomokisasi/kamusjomok" },
-  { label: "Alternatif", href: "/dejomokisasi/alternatif" },
+  { label: "Utama", to: "/" },
+  { label: "Tentang", to: "/tentang" },
+  { label: "Sejarah", to: "/sejarah" },
+  { label: "Kamus Jomok", to: "/kamusjomok" },
+  { label: "Alternatif", to: "/alternatif" },
 ];
 
 function closeSidebar() {
@@ -19,28 +19,28 @@ function closeSidebar() {
   <header class="sticky min-w-full top-0 z-40 p-1 bg-black shadow-md">
     <div class="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
       <div class="flex min-h-16 items-center justify-between gap-x-4">
-        <a href="#" class="text-lg font-bold text-white sm:text-xl">
-          <router-link to="/dejomokisasi/">Dejomokisasi</router-link>
-        </a>
+        <RouterLink to="/" class="text-lg font-bold text-white sm:text-xl">
+          Dejomokisasi
+        </RouterLink>
         <nav
           aria-label="Menu utama"
           class="hidden items-center justify-stretch gap-x-2 md:flex lg:gap-x-5 m-0"
         >
-          <a
+          <RouterLink
             v-for="link in links"
-            :key="link.href"
-            :href="link.href"
+            :key="link.to"
+            :to="link.to"
             class="rounded px-3 py-2 font-bold text-white hover:bg-white hover:text-black hover:underline"
           >
-            <RouterLink :to="link.href">{{ link.label }}</RouterLink>
-          </a>
+            {{ link.label }}
+          </RouterLink>
         </nav>
         <button
           type="button"
           aria-label="Buka menu"
           :aria-expanded="sidebarOpen"
           @click="sidebarOpen = true"
-          class="rounded p-2 text-red-500 hover:text-white hover:cursor-pointer hover:bg-red-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:hidden"
+          class="rounded p-2 text-white hover:text-black hover:cursor-pointer hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:hidden"
         >
           <svg
             class="h-7 w-7"
@@ -72,12 +72,12 @@ function closeSidebar() {
       :inert="!sidebarOpen"
     >
       <div class="flex h-16 items-center justify-between border-b px-4">
-        <span class="text-lg font-bold text-red-600">Menu IPNEB</span>
+        <span class="text-lg font-bold text-black">Dejomokisasi</span>
         <button
           type="button"
           aria-label="Tutup menu"
           @click="closeSidebar"
-          class="rounded p-2 hover:cursor-pointer text-gray-700 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-red-600"
+          class="rounded p-2 hover:cursor-pointer text-gray-700 hover:text-gray-600"
         >
           <svg
             class="h-6 w-6"
@@ -96,15 +96,15 @@ function closeSidebar() {
         </button>
       </div>
       <nav aria-label="Menu utama" class="flex flex-col gap-2 p-4">
-        <a
+        <RouterLink
           v-for="link in links"
-          :key="link.href"
-          :href="link.href"
+          :key="link.to"
+          :to="link.to"
           @click="closeSidebar"
-          class="rounded px-3 py-2 font-medium text-gray-700 hover:bg-red-50 hover:text-red-600"
+          class="rounded px-3 py-2 font-medium text-gray-700 hover:bg-gray-200"
         >
           {{ link.label }}
-        </a>
+        </RouterLink>
       </nav>
     </aside>
   </header>
